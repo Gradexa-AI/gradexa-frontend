@@ -1,20 +1,83 @@
+
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+
 import Header from "../../components/header/header";
 import Footer from "../../components/footer/footer";
 
 export default function SignInPage() {
+  const router = useRouter();
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    setError("");
+    setIsLoading(true);
+
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/auth/login`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email: email.trim().toLowerCase(),
+            password,
+          }),
+        }
+      );
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        const message = Array.isArray(data.message)
+          ? data.message.join(", ")
+          : data.message;
+
+        throw new Error(message || "Login failed. Please try again.");
+      }
+
+      // Temporary token storage for development.
+      // For production, prefer a secure HttpOnly cookie.
+      sessionStorage.setItem("access_token", data.access_token);
+      sessionStorage.setItem("user", JSON.stringify(data.user));
+
+      // All roles currently use the existing dashboard.
+      const role = data.user.role;
+
+      if (role === "admin") {
+        router.push("/admin-dashboard");
+      } else if (role === "teacher") {
+        router.push("/teacher-dashboard");
+      } else if (role === "student") {
+        router.push("/student-dashboard");
+      }
+    } catch (err) {
+      setError(
+        err.message || "Unable to connect to the server. Please try again."
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
     <>
       <Header />
 
       <section className="signin-main">
-
         <div className="welcome-shapes">
-
           <Image
             className="shape man-one-signin"
             src="/images/signIn/man-2.png"
@@ -72,115 +135,71 @@ export default function SignInPage() {
             width={100}
             height={100}
           />
-
         </div>
 
         <div className="signin-container">
-
-          {/* Sign In Card */}
           <div className="signin-card">
-
-
-
-            {/* Heading */}
-            <h1>
-              Sign In To
-            </h1>
-
-            <h1>
-              Recharge Direct.
-            </h1>
+            <h1>Sign In To</h1>
+            <h1>Gradexa.</h1>
 
             <p className="signin-subtitle">
-              Enter your portal credentials to sign in
+              Enter your credentials to access your Gradexa account
             </p>
 
-            {/* Form */}
-            <form>
-
-              {/* Email */}
+            <form onSubmit={handleSubmit}>
               <div className="form-group">
-                <label htmlFor="email">
-                  Email
-                </label>
-
+                <label htmlFor="email">Email</label>
                 <input
                   type="email"
                   id="email"
                   name="email"
                   placeholder="abc@gmail.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  autoComplete="email"
+                  required
                 />
               </div>
 
-              {/* Password */}
               <div className="form-group">
-                <label htmlFor="password">
-                  Password
-                </label>
-
+                <label htmlFor="password">Password</label>
                 <input
                   type="password"
                   id="password"
                   name="password"
                   placeholder="Enter your password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  autoComplete="current-password"
+                  required
                 />
               </div>
 
-              {/* Account Role */}
-              <div className="form-group">
-                <label htmlFor="role">
-                  Account Role
-                </label>
+              {error && (
+                <p className="signin-error" role="alert">
+                  {error}
+                </p>
+              )}
 
-                <select
-                  id="role"
-                  name="role"
-                  defaultValue="instructor"
-                >
-                  <option value="instructor">
-                    Instructor / Educator
-                  </option>
-
-                  <option value="student">
-                    Student
-                  </option>
-
-                  <option value="admin">
-                    Administrator
-                  </option>
-                </select>
-              </div>
-
-              {/* Sign In Button */}
               <button
                 type="submit"
                 className="signin-button"
+                disabled={isLoading}
               >
-                Sign In
+                {isLoading ? "Signing In..." : "Sign In"}
               </button>
-
             </form>
 
-            {/* Extra Links */}
             <div className="signin-footer">
-
               <p>
                 Don't have an account?{" "}
-                <Link href="/signup">
-                  Create Account
-                </Link>
+                <Link href="/signup">Create Account</Link>
               </p>
 
-              <Link href="/forgot-password">
-                Forgot Password?
-              </Link>
-
+              <Link href="/forgot-password">Forgot Password?</Link>
             </div>
-
           </div>
-
         </div>
-
       </section>
 
       <Footer />
