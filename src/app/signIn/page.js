@@ -59,7 +59,7 @@ export default function SignInPage() {
       if (role === "admin") {
         router.push("/admin-dashboard");
       } else if (role === "teacher") {
-        router.push("/teacher-dashboard");
+        router.push("/dashboard");
       } else if (role === "student") {
         router.push("/student-dashboard");
       }

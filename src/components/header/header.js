@@ -26,7 +26,7 @@ const Header = () => {
 
         {/* Header Actions */}
         <div className="header-actions">
-          <Link href="/signin" className="header-signin">
+          <Link href="/signIn" className="header-signin">
             Sign In
           </Link>
 

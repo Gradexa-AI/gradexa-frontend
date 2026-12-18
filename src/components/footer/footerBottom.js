@@ -3,45 +3,37 @@ import Link from "next/link";
 
 const FooterBottom = () => {
   return (
-    <div className="footer__bottom">
-      <div className="container">
-        <div className="row align-items-center">
+    <div className="footer-bottom">
+      <div className="footer-container">
+
+        <div className="footer-bottom-content">
 
           {/* Copyright */}
-          <div className="col-md-6">
-            <div className="footer__copyright">
-              <p>
-                © {new Date().getFullYear()} Gradexa. All Rights Reserved.
-              </p>
-            </div>
+          <div className="footer-copyright">
+            <p>
+              © {new Date().getFullYear()} Gradexa. All Rights Reserved.
+            </p>
           </div>
 
           {/* Bottom Links */}
-          <div className="col-md-6">
-            <div className="footer__bottom-link text-md-end">
-              <ul>
-                <li>
-                  <Link href="/privacy-policy">
-                    Privacy Policy
-                  </Link>
-                </li>
+          <div className="footer-bottom-links">
 
-                <li>
-                  <Link href="/terms">
-                    Terms of Service
-                  </Link>
-                </li>
+            <Link href="/privacy-policy">
+              Privacy Policy
+            </Link>
 
-                <li>
-                  <Link href="/contact">
-                    Contact Us
-                  </Link>
-                </li>
-              </ul>
-            </div>
+            <Link href="/terms">
+              Terms of Service
+            </Link>
+
+            <Link href="/contact">
+              Contact Us
+            </Link>
+
           </div>
 
         </div>
+
       </div>
     </div>
   );

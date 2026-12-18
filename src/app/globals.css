@@ -196,11 +196,11 @@ a {
 }
 
 .background-shape-signin{
-  width: 800px;
-  height: 800px;
+  width: 700px;
+  height: 720px;
 
-  right:200px;
-  top: 80%;
+  right:250px;
+  top: 50%;
 
   transform: translateY(-50%);
 
@@ -220,11 +220,11 @@ a {
 }
 
 .man-one-signin {
-  width: 150px;
-  height: 150px;
+  width: 120px;
+  height: 120px;
 
   right: 100px;
-  bottom: -50px;
+  bottom: 150px;
 
   z-index: 5;
 }
@@ -249,7 +249,7 @@ a {
   height: 300px !important;
 
   left: 130px;
-  bottom: 50px;
+  bottom: 200px;
 
   z-index: 5;
 }
@@ -333,7 +333,7 @@ a {
   height: 60px;
 
   right: 28%;
-  bottom: -37%;
+  bottom: 0%;
 
   animation: floating 6s ease-in-out infinite;
 }

@@ -16,12 +16,12 @@ const Footer = () => {
             <div className="footer-column footer-about">
 
               <div className="footer-logo">
-                <Link href="/">
+                <Link href="/" className="gradexa-logo">
                   Gradexa
                 </Link>
               </div>
 
-              <p>
+              <p className="footer-description">
                 AI-powered assessment and automated grading platform
                 designed to help educators evaluate student answers
                 faster, smarter, and more accurately.
@@ -51,27 +51,19 @@ const Footer = () => {
 
               <ul>
                 <li>
-                  <Link href="/how-it-works">
-                    How It Works
-                  </Link>
+                  <Link href="/how-it-works">How It Works</Link>
                 </li>
 
                 <li>
-                  <Link href="/features">
-                    Features
-                  </Link>
+                  <Link href="/features">Features</Link>
                 </li>
 
                 <li>
-                  <Link href="/grading">
-                    AI Grading
-                  </Link>
+                  <Link href="/grading">AI Grading</Link>
                 </li>
 
                 <li>
-                  <Link href="/analytics">
-                    Analytics
-                  </Link>
+                  <Link href="/analytics">Analytics</Link>
                 </li>
               </ul>
 
@@ -84,27 +76,19 @@ const Footer = () => {
 
               <ul>
                 <li>
-                  <Link href="/educators">
-                    For Educators
-                  </Link>
+                  <Link href="/educators">For Educators</Link>
                 </li>
 
                 <li>
-                  <Link href="/students">
-                    For Students
-                  </Link>
+                  <Link href="/students">For Students</Link>
                 </li>
 
                 <li>
-                  <Link href="/dashboard">
-                    Dashboard
-                  </Link>
+                  <Link href="/dashboard">Dashboard</Link>
                 </li>
 
                 <li>
-                  <Link href="/signin">
-                    Sign In
-                  </Link>
+                  <Link href="/signIn">Sign In</Link>
                 </li>
               </ul>
 
@@ -117,27 +101,19 @@ const Footer = () => {
 
               <ul>
                 <li>
-                  <Link href="/about">
-                    About Gradexa
-                  </Link>
+                  <Link href="/about">About Gradexa</Link>
                 </li>
 
                 <li>
-                  <Link href="/research">
-                    Research
-                  </Link>
+                  <Link href="/research">Research</Link>
                 </li>
 
                 <li>
-                  <Link href="/contact">
-                    Contact Us
-                  </Link>
+                  <Link href="/contact">Contact Us</Link>
                 </li>
 
                 <li>
-                  <Link href="/faq">
-                    FAQs
-                  </Link>
+                  <Link href="/faq">FAQs</Link>
                 </li>
               </ul>
 
